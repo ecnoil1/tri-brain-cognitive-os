@@ -1,0 +1,7 @@
+{
+  "entries": [
+    { "path": "prism-knowledge-engine/.agents/skills" },
+    { "path": "cortex-memory-foundry/.agents/skills" },
+    { "path": "prefrontal-nexus/.agents/skills" }
+  ]
+}

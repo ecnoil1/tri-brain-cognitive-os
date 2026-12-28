@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <linearGradient id="g1" x1="16" y1="16" x2="112" y2="112" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="50%" stop-color="#34d399"/>
+      <stop offset="100%" stop-color="#fbbf24"/>
+    </linearGradient>
+  </defs>
+  <!-- Corpus Callosum Triangular Fiber Ring -->
+  <path d="M64 22 L28 92 L100 92 Z" stroke="url(#g1)" stroke-width="5" stroke-linejoin="round" fill="none" opacity="0.88"/>
+  <!-- Thalamus Central Hub -->
+  <circle cx="64" cy="68" r="11" fill="url(#g1)"/>
+  <!-- Synaptic Fibers to Thalamus -->
+  <line x1="64" y1="26" x2="64" y2="57" stroke="#fbbf24" stroke-width="3.5" stroke-linecap="round"/>
+  <line x1="31" y1="90" x2="55" y2="73" stroke="#38bdf8" stroke-width="3.5" stroke-linecap="round"/>
+  <line x1="97" y1="90" x2="73" y2="73" stroke="#34d399" stroke-width="3.5" stroke-linecap="round"/>
+  <!-- Top Node: PREFRONTAL-NEXUS (Amber) -->
+  <circle cx="64" cy="24" r="11" fill="#fbbf24" stroke="#0f172a" stroke-width="3"/>
+  <!-- Bottom-Left Node: PRISM Visual Cortex (Cyan) -->
+  <circle cx="28" cy="92" r="11" fill="#38bdf8" stroke="#0f172a" stroke-width="3"/>
+  <!-- Bottom-Right Node: CORTEX Memory & Dataset Foundry (Emerald) -->
+  <circle cx="100" cy="92" r="11" fill="#34d399" stroke="#0f172a" stroke-width="3"/>
+</svg>

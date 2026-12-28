@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PRISM 万物棱镜 — 可视化知识工程与可执行心智模型工作台 (v1.0)</title>
+  <link rel="stylesheet" href="styles/prism.css" />
+</head>
+<body>
+  <!-- Top Navigation Bar -->
+  <header class="prism-topbar">
+    <div class="prism-brand">
+      <button type="button" class="prism-btn" id="mobileMenuBtn" style="display:none" aria-label="切换目录">☰ 目录</button>
+      <div class="prism-logo">棱</div>
+      <div>
+        <div class="prism-brand-title">万物棱镜 PRISM · 可视化知识工程系统</div>
+        <div class="prism-brand-tag">五幕剧认知文法 · 方程与机制混音台 · 对偶空间传送门 · 确定性计算内核</div>
+      </div>
+    </div>
+
+    <div class="prism-top-actions">
+      <a class="prism-btn" href="../brain-hub.html" style="text-decoration:none;">🏛 三脑门户</a>
+      <a class="prism-btn" href="../cortex-memory-foundry/index.html" style="text-decoration:none;border-color:rgba(52,211,153,0.45);color:var(--accent-emerald);">🧠 CORTEX</a>
+      <a class="prism-btn" href="../prefrontal-nexus/index.html" style="text-decoration:none;border-color:rgba(251,191,36,0.45);color:var(--accent-amber);">⚡ NEXUS</a>
+      <button type="button" class="prism-btn primary" id="openOntologyBtn">◈ 万物八大原型总谱</button>
+      <button type="button" class="prism-btn primary" id="openAskWorldBtn">✦ 提问世间万物 (生成新原子)</button>
+      <button type="button" class="prism-btn" id="copyTelemetryBtn">📋 复制实验状态向 AI 追问</button>
+      <button type="button" class="prism-btn" id="pauseBtn">⏸ 暂停演化</button>
+      <button type="button" class="prism-btn" id="resetBtn">↺ 重置</button>
+      <button type="button" class="prism-btn" id="themeBtn">☀ 亮/暗主题</button>
+    </div>
+  </header>
+
+  <!-- Main Studio Layout -->
+  <div class="prism-shell">
+    <!-- Left Knowledge Vault Sidebar -->
+    <aside class="prism-sidebar" id="prismSidebar">
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:0 4px;">
+        <span class="prism-section-label">本地认知原子库 (Vault)</span>
+        <span id="vaultCountBadge" style="font-size:11px;color:var(--accent-cyan);font-weight:700;">6 原子</span>
+      </div>
+      <input
+        id="atomSearchInput"
+        type="search"
+        placeholder="搜索方程、学科、概念 (如 SVD / 流体 / 经济)..."
+        style="width:100%;padding:7px 10px;border-radius:7px;border:1px solid var(--border-subtle);background:var(--bg-elevated);color:var(--text-main);font-size:12px;"
+      />
+      <div class="prism-atom-list" id="atomList"></div>
+
+      <div style="margin-top:auto;padding:10px;border-radius:9px;background:var(--bg-elevated);border:1px solid var(--border-subtle);font-size:11.5px;color:var(--text-muted);">
+        <strong style="color:var(--text-main);display:block;margin-bottom:3px;">知识飞轮如何持续生长？</strong>
+        在 Antigravity 中将本库设为工作区后，直接提问任何领域的难懂问题，AI 将自动按五幕剧编译新交互原子并归档至本侧栏。
+      </div>
+    </aside>
+
+    <!-- Right Interactive Cognitive Stage -->
+    <main class="prism-main">
+      <!-- Concept Title & Core Invariant Essence -->
+      <section class="prism-header-card">
+        <div class="prism-title-row">
+          <div>
+            <span class="prism-domain-pill" id="domainBadge">加载中...</span>
+            <h1 class="prism-h1" id="atomTitle">PRISM 认知舞台</h1>
+            <p class="prism-subtitle" id="atomSubtitle"></p>
+          </div>
+        </div>
+        <div class="prism-essence-banner">
+          <strong>知识本质不变量：</strong><span id="essenceText"></span>
+        </div>
+      </section>
+
+      <!-- Interactive Color-Coded Formula / Mechanism Bar -->
+      <section class="prism-formula-card">
+        <div class="prism-formula-bar" id="formulaBar"></div>
+        <div class="prism-formula-desc" id="formulaDesc"></div>
+      </section>
+
+      <!-- Dual-Space Canvas + 5-Act & Term Mixer Console -->
+      <section class="prism-stage-grid">
+        <!-- Left: Live HiDPI Dual-Space Canvas & Deterministic Metrics -->
+        <div class="prism-canvas-card">
+          <div class="prism-canvas-wrap">
+            <canvas id="prismCanvas"></canvas>
+          </div>
+          <div class="prism-metrics-bar" id="metricsBar"></div>
+        </div>
+
+        <!-- Right: 5-Act Epistemic Grammar + Equation Term Mixer + Sliders -->
+        <div class="prism-console">
+          <div class="prism-card">
+            <div class="prism-act-tabs" id="actTabs"></div>
+            <div class="prism-act-tag" id="actTag">第一幕</div>
+            <div class="prism-act-title" id="actTitle"></div>
+            <div class="prism-act-narrative" id="actNarrative"></div>
+            <div class="prism-act-insight" id="actInsight"></div>
+            <div class="prism-act-nav">
+              <button type="button" class="prism-btn" id="prevActBtn">← 上一幕</button>
+              <button type="button" class="prism-btn primary" id="nextActBtn">下一幕：推进认知 →</button>
+            </div>
+          </div>
+
+          <div class="prism-card">
+            <div class="prism-card-title">
+              <span>🎛 方程与机制混音台 (Term Mixer)</span>
+              <span style="font-size:11px;font-weight:500;color:var(--text-muted);">独奏 SOLO / 静音证伪</span>
+            </div>
+            <div class="prism-mixer-list" id="mixerList"></div>
+          </div>
+
+          <div class="prism-card">
+            <div class="prism-card-title">
+              <span>🎚 连续参数微调台</span>
+              <span style="font-size:11px;font-weight:500;color:var(--text-muted);">亦可在画布直接拖拽手柄</span>
+            </div>
+            <div class="prism-param-list" id="paramList"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 10-Second Interactive Micro-Challenge -->
+      <section class="prism-challenge-card" id="challengeBox">
+        <div class="prism-challenge-title" id="challengeTitle"></div>
+        <div class="prism-challenge-prompt" id="challengePrompt"></div>
+        <div class="prism-challenge-status" id="challengeStatus"></div>
+      </section>
+
+      <!-- Fractal Prerequisite Drill-Down & Cross-Domain Isomorphism Matrix -->
+      <section class="prism-card">
+        <div class="prism-card-title">
+          <span>🌐 分形前置下钻 & 跨学科同构映射（同一结构在世间万物的化身）</span>
+        </div>
+        <div class="prism-prereq-row" id="prereqList"></div>
+        <div class="prism-iso-grid" id="isoGrid"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Modal 1: Universal 8-Archetype Ontology & Cross-Domain Bridges -->
+  <div class="prism-modal-backdrop" id="ontologyModal">
+    <div class="prism-modal">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;">
+        <div>
+          <h2 style="margin:0;font-size:18px;">◈ 万物八大结构原型总谱 (Universal Epistemic Ontology)</h2>
+          <p style="margin:4px 0 0;font-size:12.5px;color:var(--text-muted);">
+            为什么本系统能可视化解答「世间万物」？因为无论理工方程还是人文社科复杂理论，底层皆归约于以下 8 类可操纵动力学与拓扑原型。点击任意原型卡片即可切入对应实验台：
+          </p>
+        </div>
+        <button type="button" class="prism-btn" id="closeOntologyBtn">✕ 关闭</button>
+      </div>
+      <div class="prism-archetype-grid" id="archetypeGrid"></div>
+
+      <h3 style="margin:20px 0 10px;font-size:15px;">🔗 跨学科数学与机制同构桥（一通百通）</h3>
+      <div class="prism-iso-grid" id="bridgeGrid"></div>
+    </div>
+  </div>
+
+  <!-- Modal 2: Ask Anything in the Universe -> AI Compiler Prompt Builder -->
+  <div class="prism-modal-backdrop" id="askWorldModal">
+    <div class="prism-modal" style="max-width:720px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;">
+        <div>
+          <h2 style="margin:0;font-size:18px;">✦ 提问世间万物 · 生成新认知原子入库指令</h2>
+          <p style="margin:4px 0 0;font-size:12.5px;color:var(--text-muted);">
+            输入任何你想彻底看透本质的知识点（数学空间、物理控制方程、计算机协议、宏观经济、生物学或哲学法理），一键生成标准编译指令发给 Antigravity AI，自动产出新交互可视化并写入本地库！
+          </p>
+        </div>
+        <button type="button" class="prism-btn" id="closeAskWorldBtn">✕ 关闭</button>
+      </div>
+
+      <div style="margin-top:14px;display:flex;flex-direction:column;gap:10px;">
+        <input
+          id="worldQuestionInput"
+          type="text"
+          placeholder="例如：麦克斯韦方程组的电磁旋度耦合 / Transformer 注意力几何空间 / 分布式 Raft 共识防脑裂 / 宏观经济不可能三角..."
+          style="width:100%;padding:10px 12px;border-radius:8px;border:1px solid var(--border-strong);background:var(--bg-elevated);color:var(--text-main);font-size:13.5px;"
+        />
+        <div style="display:flex;flex-wrap:wrap;gap:6px;" id="sampleTopicChips"></div>
+        <textarea
+          id="compiledPromptOutput"
+          rows="9"
+          readonly
+          style="width:100%;padding:10px;border-radius:8px;border:1px solid var(--border-subtle);background:var(--bg-app);color:var(--text-main);font-family:ui-monospace,Consolas,monospace;font-size:12px;"
+        ></textarea>
+        <div style="display:flex;justify-content:flex-end;gap:8px;">
+          <button type="button" class="prism-btn primary" id="copyCompiledPromptBtn">📋 复制指令去 Antigravity 生成并入库</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Core Deterministic Engine & Ontology Scripts (100% file:// compatible) -->
+  <script src="graph/isomorphism-map.js"></script>
+  <script src="engine/math-kernel.js"></script>
+  <script src="engine/visual-primitives.js"></script>
+  <script src="engine/prism-runtime.js"></script>
+
+  <!-- Local Verified Knowledge Vault Atoms -->
+  <script src="atoms/registry.js"></script>
+  <script src="atoms/math-svd-eigen.js"></script>
+  <script src="atoms/physics-advection-diffusion.js"></script>
+  <script src="atoms/control-poles-dynamics.js"></script>
+  <script src="atoms/prob-bayes-entropy.js"></script>
+  <script src="atoms/opt-lagrange-equilibrium.js"></script>
+  <script src="atoms/system-feedback-emergence.js"></script>
+  <!-- PRISM_ATOM_SCRIPTS_END -->
+
+  <script>
+    (function () {
+      const dom = {
+        sidebar: document.getElementById('prismSidebar'),
+        atomList: document.getElementById('atomList'),
+        title: document.getElementById('atomTitle'),
+        subtitle: document.getElementById('atomSubtitle'),
+        domainBadge: document.getElementById('domainBadge'),
+        essenceText: document.getElementById('essenceText'),
+        formulaBar: document.getElementById('formulaBar'),
+        formulaDesc: document.getElementById('formulaDesc'),
+        canvas: document.getElementById('prismCanvas'),
+        metricsBar: document.getElementById('metricsBar'),
+        actTabs: document.getElementById('actTabs'),
+        actTag: document.getElementById('actTag'),
+        actTitle: document.getElementById('actTitle'),
+        actNarrative: document.getElementById('actNarrative'),
+        actInsight: document.getElementById('actInsight'),
+        prevActBtn: document.getElementById('prevActBtn'),
+        nextActBtn: document.getElementById('nextActBtn'),
+        mixerList: document.getElementById('mixerList'),
+        paramList: document.getElementById('paramList'),
+        challengeBox: document.getElementById('challengeBox'),
+        challengeTitle: document.getElementById('challengeTitle'),
+        challengePrompt: document.getElementById('challengePrompt'),
+        challengeStatus: document.getElementById('challengeStatus'),
+        prereqList: document.getElementById('prereqList'),
+        isoGrid: document.getElementById('isoGrid')
+      };
+
+      const runtime = new window.PRISM.Runtime(dom);
+      window.prismApp = runtime;
+
+      document.getElementById('vaultCountBadge').textContent = window.PRISM.Atoms.length + ' 原子';
+      runtime.loadAtom(window.PRISM.Atoms[0].id, 0);
+
+      // Act navigation
+      dom.prevActBtn.addEventListener('click', function () {
+        runtime.goToAct(runtime.actIndex - 1, false);
+      });
+      dom.nextActBtn.addEventListener('click', function () {
+        runtime.goToAct(runtime.actIndex + 1, false);
+      });
+
+      // Pause / Reset / Theme
+      const pauseBtn = document.getElementById('pauseBtn');
+      pauseBtn.addEventListener('click', function () {
+        runtime.paused = !runtime.paused;
+        pauseBtn.textContent = runtime.paused ? '▶ 继续演化' : '⏸ 暂停演化';
+      });
+
+      document.getElementById('resetBtn').addEventListener('click', function () {
+        runtime.resetCurrentAtom();
+      });
+
+      document.getElementById('themeBtn').addEventListener('click', function () {
+        document.documentElement.classList.toggle('light');
+      });
+
+      // Mobile menu toggle visibility
+      const mobileBtn = document.getElementById('mobileMenuBtn');
+      function syncMobileBtn() {
+        mobileBtn.style.display = window.innerWidth <= 900 ? 'inline-flex' : 'none';
+      }
+      window.addEventListener('resize', syncMobileBtn);
+      syncMobileBtn();
+      mobileBtn.addEventListener('click', function () {
+        dom.sidebar.classList.toggle('open');
+      });
+
+      // Search filtering in Vault sidebar
+      const searchInput = document.getElementById('atomSearchInput');
+      searchInput.addEventListener('input', function () {
+        const q = searchInput.value.trim().toLowerCase();
+        const items = dom.atomList.querySelectorAll('.prism-atom-item');
+        window.PRISM.Atoms.forEach(function (atom, idx) {
+          if (!items[idx]) return;
+          const manifestEntry = (window.PRISM.VaultManifest || []).find(function (m) { return m.id === atom.id; });
+          const hay = [
+            atom.title,
+            atom.subtitle,
+            atom.domainLabel,
+            atom.essence,
+            manifestEntry ? (manifestEntry.tags || []).join(' ') : ''
+          ].join(' ').toLowerCase();
+          items[idx].style.display = !q || hay.indexOf(q) >= 0 ? '' : 'none';
+        });
+      });
+
+      // Copy Live UI-to-AI Telemetry Snapshot
+      const copyTelBtn = document.getElementById('copyTelemetryBtn');
+      copyTelBtn.addEventListener('click', function () {
+        const text = runtime.exportTelemetryPrompt();
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text);
+        }
+        const orig = copyTelBtn.textContent;
+        copyTelBtn.textContent = '✓ 已复制实时实验快照！可直接粘贴追问 AI';
+        setTimeout(function () { copyTelBtn.textContent = orig; }, 2400);
+      });
+
+      // Modal 1: Universal 8-Archetype Ontology Explorer
+      const ontModal = document.getElementById('ontologyModal');
+      document.getElementById('openOntologyBtn').addEventListener('click', function () {
+        ontModal.classList.add('open');
+      });
+      document.getElementById('closeOntologyBtn').addEventListener('click', function () {
+        ontModal.classList.remove('open');
+      });
+
+      const archGrid = document.getElementById('archetypeGrid');
+      (window.PRISM.Ontology.archetypes || []).forEach(function (ar) {
+        const card = document.createElement('div');
+        card.className = 'prism-arch-card';
+        card.innerHTML =
+          '<div style="font-size:12px;font-weight:800;color:' + ar.color + '">' + ar.icon + ' ' + ar.code + ' · ' + ar.name + '</div>' +
+          '<div style="font-size:12px;margin:6px 0;color:var(--text-main);">' + ar.coreQuestion + '</div>' +
+          '<div style="font-size:11px;color:var(--text-muted);"><strong>覆盖领域：</strong>' + ar.disciplines.join('、') + '</div>';
+        card.addEventListener('click', function () {
+          ontModal.classList.remove('open');
+          if (ar.seedAtomId && window.PRISM.AtomMap[ar.seedAtomId]) {
+            runtime.loadAtom(ar.seedAtomId, 0);
+          }
+        });
+        archGrid.appendChild(card);
+      });
+
+      const bridgeGrid = document.getElementById('bridgeGrid');
+      (window.PRISM.Ontology.crossDomainBridges || []).forEach(function (br) {
+        const card = document.createElement('div');
+        card.className = 'prism-iso-card';
+        card.innerHTML =
+          '<div class="prism-iso-domain">' + br.invariant + '</div>' +
+          '<div class="prism-iso-topic">' + br.essence + '</div>' +
+          '<div class="prism-iso-map">贯通化身：' + br.manifestations.join(' ↔ ') + '</div>';
+        bridgeGrid.appendChild(card);
+      });
+
+      // Modal 2: Ask Anything in the Universe Prompt Compiler
+      const askModal = document.getElementById('askWorldModal');
+      const qInput = document.getElementById('worldQuestionInput');
+      const promptOut = document.getElementById('compiledPromptOutput');
+
+      function updateCompiledPrompt() {
+        const topic = qInput.value.trim() || '麦克斯韦方程组的旋度电磁波自维持传播机制';
+        promptOut.value = [
+          '请作为 PRISM 万物棱镜可视化认知编译器，为我深度解析并可视化：',
+          '【目标课题】：' + topic,
+          '',
+          '执行要求（遵循本工作区 GEMINI.md 与 .agents/skills 规范）：',
+          '1. 将该课题归约至 PRISM 八大结构原型，拆解为「认知五幕剧」（旧直觉困境 → 极简玩具模型 → 混音台逐项组装 → 双屏对偶空间传送门 → 极限边界与 10 秒动手微挑战）；',
+          '2. 基于 engine/math-kernel.js 编写确定性计算逻辑（严禁伪造静态曲线），提供至少 1 个画布直接拖拽手柄与 Solo/Mute 方程/机制混音台；',
+          '3. 在当前对话中生成可即时交互的 Generative UI 舞台，同时编写新认知原子并通过 scripts/register-atom.ps1 永久注册进本地 atoms/ 知识库。'
+        ].join('\n');
+      }
+
+      const samples = [
+        '傅里叶变换：缠绕频率质心与时频对偶',
+        '麦克斯韦方程组：电场与磁场旋度如何互生电磁波',
+        '卡尔曼滤波：预测高斯与观测高斯的方差融合',
+        'Transformer 自注意力 Q·Kᵀ 空间投影与 Softmax 温度',
+        '分布式共识 Raft：任期号与多数派交集如何封死脑裂',
+        '宏观经济学不可能三角（蒙代尔-弗莱明模型）',
+        '康德先验综合判断与休谟因果怀疑论的公理依赖拓扑'
+      ];
+      const chipBox = document.getElementById('sampleTopicChips');
+      samples.forEach(function (s) {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'prism-prereq-chip';
+        b.textContent = s;
+        b.addEventListener('click', function () {
+          qInput.value = s;
+          updateCompiledPrompt();
+        });
+        chipBox.appendChild(b);
+      });
+
+      qInput.addEventListener('input', updateCompiledPrompt);
+      updateCompiledPrompt();
+
+      document.getElementById('openAskWorldBtn').addEventListener('click', function () {
+        askModal.classList.add('open');
+      });
+      document.getElementById('closeAskWorldBtn').addEventListener('click', function () {
+        askModal.classList.remove('open');
+      });
+
+      const copyPromptBtn = document.getElementById('copyCompiledPromptBtn');
+      copyPromptBtn.addEventListener('click', function () {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(promptOut.value);
+        }
+        const orig = copyPromptBtn.textContent;
+        copyPromptBtn.textContent = '✓ 已复制！粘贴到 Antigravity 对话框即可自动生成并入库';
+        setTimeout(function () { copyPromptBtn.textContent = orig; }, 2400);
+      });
+    })();
+  </script>
+</body>
+</html>

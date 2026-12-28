@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CORTEX 记忆皮层与个人数据集锻造厂 — 双时态长效记忆驾驶舱 (v1.0)</title>
+  <link rel="stylesheet" href="styles/cortex.css" />
+</head>
+<body>
+  <!-- Top Bar -->
+  <header class="cx-topbar">
+    <div class="cx-brand">
+      <div class="cx-logo">皮</div>
+      <div>
+        <div class="cx-title">CORTEX 记忆皮层与个人数据集锻造厂</div>
+        <div class="cx-sub">不可变对话账本 · 海马体睡眠巩固 · 双时态防冲突记忆库 · SFT/DPO 数据集工厂</div>
+      </div>
+    </div>
+
+    <div class="cx-actions">
+      <a class="cx-btn" href="../brain-hub.html">🏛 三脑门户</a>
+      <a class="cx-btn prism-link" href="../prism-knowledge-engine/index.html">◈ 第一脑 PRISM</a>
+      <a class="cx-btn" href="../prefrontal-nexus/index.html" style="border-color:rgba(251,191,36,0.45);color:var(--cx-amber);">⚡ 第三脑 NEXUS</a>
+      <button type="button" class="cx-btn" id="themeToggleBtn">☀ 亮/暗主题</button>
+    </div>
+  </header>
+
+  <main class="cx-container">
+    <!-- Live Repository KPI Strip -->
+    <section class="cx-kpi-grid">
+      <div class="cx-kpi-card">
+        <div class="cx-kpi-label">Layer 0 · 原始对话情景账本</div>
+        <div class="cx-kpi-val" id="kpiLedgerVal" style="color:var(--cx-cyan)">—</div>
+        <div class="cx-kpi-sub" id="kpiLedgerSub"></div>
+      </div>
+      <div class="cx-kpi-card">
+        <div class="cx-kpi-label">Layer 1A · 双时态长效记忆库</div>
+        <div class="cx-kpi-val" id="kpiMemVal" style="color:var(--cx-emerald)">—</div>
+        <div class="cx-kpi-sub" id="kpiMemSub"></div>
+      </div>
+      <div class="cx-kpi-card">
+        <div class="cx-kpi-label">Layer 1B · 活体双链概念知识库</div>
+        <div class="cx-kpi-val" id="kpiWikiVal" style="color:var(--cx-violet)">—</div>
+        <div class="cx-kpi-sub" id="kpiWikiSub"></div>
+      </div>
+      <div class="cx-kpi-card">
+        <div class="cx-kpi-label">Layer 1C · 个人高纯度数据集样本</div>
+        <div class="cx-kpi-val" id="kpiDsVal" style="color:var(--cx-amber)">—</div>
+        <div class="cx-kpi-sub" id="kpiDsSub"></div>
+      </div>
+    </section>
+
+    <!-- View Switcher Tabs -->
+    <nav class="cx-nav-tabs">
+      <button type="button" class="cx-tab active" data-view="viewGraph">✦ 记忆星图与思想演进拓扑</button>
+      <button type="button" class="cx-tab" data-view="viewSearch">🔍 双时态混合记忆检索台</button>
+      <button type="button" class="cx-tab" data-view="viewWiki">📚 活体双链概念知识库 (Wiki)</button>
+      <button type="button" class="cx-tab" data-view="viewDatasets">⚗️ 数据集锻造厂 (DPO / SFT / 抽考 / RAG)</button>
+      <button type="button" class="cx-tab" data-view="viewLedger">⚙️ 原始账本与 PRISM 盲区孵化队列</button>
+    </nav>
+
+    <!-- VIEW 1: Force-Directed Constellation Graph -->
+    <section class="cx-view active" id="viewGraph">
+      <div class="cx-graph-layout">
+        <div class="cx-card">
+          <div class="cx-canvas-box">
+            <canvas id="memoryGraphCanvas"></canvas>
+          </div>
+          <div class="cx-legend-bar">
+            <span><i class="cx-dot" style="background:var(--cx-emerald)"></i>现行有效语义记忆</span>
+            <span><i class="cx-dot" style="background:var(--cx-rose)"></i>已取代历史旧认知（虚线连接新真值）</span>
+            <span><i class="cx-dot" style="background:var(--cx-violet)"></i>活体概念 Wiki</span>
+            <span><i class="cx-dot" style="background:var(--cx-amber)"></i>PRISM 可视化原子</span>
+            <span><i class="cx-dot" style="background:var(--cx-cyan)"></i>原始对话会话源</span>
+          </div>
+        </div>
+
+        <div class="cx-card">
+          <div style="font-size:12px;color:var(--cx-muted);margin-bottom:8px;">节点透视镜（在左图直接拖拽或点击任意星图节点）</div>
+          <div id="graphInspector"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: Bi-Temporal Hybrid Memory Search -->
+    <section class="cx-view" id="viewSearch">
+      <div class="cx-card">
+        <div class="cx-search-bar">
+          <input id="memSearchInput" class="cx-input" type="search" placeholder="输入中英文或概念检索长效记忆（如：双时态 确定性内核 延迟反馈 PowerShell）..." />
+          <select id="layerFilterSelect" class="cx-btn">
+            <option value="all">全部记忆层</option>
+            <option value="semantic">仅语义断言</option>
+            <option value="episodic">仅情景里程碑</option>
+            <option value="procedural">仅程序性工程铁律</option>
+          </select>
+          <label style="font-size:12.5px;display:flex;align-items:center;gap:5px;cursor:pointer;">
+            <input type="checkbox" id="showSupersededCheck" />
+            包含已被推翻的旧认知版本
+          </label>
+          <button type="button" class="cx-btn primary" id="copyMemoryContextBtn">📋 复制检索上下文注入新对话</button>
+        </div>
+        <div class="cx-mem-list" id="memResultsList"></div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: Living Concept Wiki -->
+    <section class="cx-view" id="viewWiki">
+      <div class="cx-wiki-grid">
+        <div class="cx-card" id="wikiNavList"></div>
+        <div class="cx-card" id="wikiArticleBox"></div>
+      </div>
+    </section>
+
+    <!-- VIEW 4: Dataset Foundry -->
+    <section class="cx-view" id="viewDatasets">
+      <div class="cx-card">
+        <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:12px;">
+          <div style="display:flex;flex-wrap:wrap;gap:6px;">
+            <button type="button" class="cx-btn primary" data-ds="dpo">⚖ DPO 纠偏偏好对比集 (Chosen vs Rejected)</button>
+            <button type="button" class="cx-btn" data-ds="sft">🧠 SFT 黄金思维链指令集</button>
+            <button type="button" class="cx-btn" data-ds="eval">🎯 主动回忆反直觉抽考台</button>
+            <button type="button" class="cx-btn" data-ds="rag">🧩 自包含原子命题 RAG 集</button>
+          </div>
+          <button type="button" class="cx-btn primary" id="exportCurrentDsBtn">⬇ 导出当前标准 .jsonl 数据集</button>
+        </div>
+        <div class="cx-mem-list" id="datasetListBox"></div>
+      </div>
+    </section>
+
+    <!-- VIEW 5: Raw Ledger & PRISM Incubation Queue -->
+    <section class="cx-view" id="viewLedger">
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:14px;">
+        <div class="cx-card">
+          <h3 style="margin:0 0 8px;font-size:15px;">◈ 待移交 PRISM 生成五幕剧可视化的难点孵化队列</h3>
+          <p style="font-size:12px;color:var(--cx-muted);margin:0 0 10px;">对话中检测到的高抽象认知难点，一键复制指令即可在 PRISM 中编译为交互实验台：</p>
+          <div class="cx-mem-list" id="prismQueueBox"></div>
+        </div>
+
+        <div class="cx-card">
+          <h3 style="margin:0 0 8px;font-size:15px;">📜 Layer 0 真实收割对话账本 (`ledger/turns.jsonl`)</h3>
+          <p style="font-size:12px;color:var(--cx-muted);margin:0 0 10px;">自动从本地 Antigravity `brain/` 与 `inbox/` 增量提取的不可变溯源记录：</p>
+          <div class="cx-mem-list" id="ledgerTurnsBox"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="data/cortex-bundle.js"></script>
+  <script src="ui/cortex-app.js"></script>
+</body>
+</html>

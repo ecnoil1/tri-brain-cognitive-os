@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PRISM Cognitive Atom Standalone Stage</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased p-4 m-0">
+  <!-- Reference template for standalone side-pane Generative UI artifacts (> 450px tall) -->
+  <div class="max-w-5xl mx-auto space-y-3">
+    <header class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4">
+      <div class="text-xs font-semibold text-[var(--primary)]" id="archetypeTag">A1 · 空间变换与不变量</div>
+      <h1 class="text-lg font-bold mt-0.5" id="atomTitle">知识点标题</h1>
+      <p class="text-xs text-[var(--muted-foreground)] mt-1" id="atomEssence">一句话直指知识本质的不变量说明。</p>
+    </header>
+
+    <section class="grid grid-cols-1 md:grid-cols-3 gap-3">
+      <div class="md:col-span-2 bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 space-y-2">
+        <canvas id="stageCanvas" class="w-full h-[360px] block rounded-lg"></canvas>
+        <div id="metricsRow" class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-xs"></div>
+      </div>
+      <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3 space-y-3 text-xs">
+        <div id="actStepper" class="flex gap-1"></div>
+        <div>
+          <div id="actTitle" class="font-bold text-sm">第一幕</div>
+          <p id="actBody" class="text-[var(--muted-foreground)] mt-1"></p>
+        </div>
+        <div id="termMixer" class="space-y-1.5 pt-2 border-t border-[var(--border)]"></div>
+        <div id="paramControls" class="space-y-2 pt-2 border-t border-[var(--border)]"></div>
+      </div>
+    </section>
+  </div>
+</body>
+</html>

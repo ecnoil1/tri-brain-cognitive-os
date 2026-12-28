@@ -1,0 +1,12 @@
+{
+  "name": "tri-brain-os",
+  "displayName": "Tri-Brain Cognitive OS",
+  "version": "1.0.0",
+  "description": "Biomimetic personal cognitive exoskeleton integrating PRISM (Visual Modeling Cortex), CORTEX (Bi-Temporal Memory & SFT/DPO Dataset Foundry), PREFRONTAL-NEXUS (Prediction Calibration, ACC Anti-Sycophancy Audit & DMN Creation), Thalamus Bootloader, and Corpus Callosum Whole-Brain Sync.",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "启动丘脑引导加载我的三脑工作记忆，并基于我的长效记忆库回答接下来的问题",
+    "用 PRISM 五幕剧与方程混音台帮我彻底看懂一个复杂概念，并同步沉淀进 CORTEX 记忆库",
+    "启动前额叶 NEXUS 对我接下来的决策做四视角事前验尸审计，并运行一次 DMN 跨界创意碰撞"
+  ]
+}

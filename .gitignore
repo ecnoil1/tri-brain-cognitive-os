@@ -1,0 +1,11 @@
+# Private conversation watermarks & personal external chat drops
+cortex-memory-foundry/ledger/watermarks.json
+cortex-memory-foundry/inbox/*
+!cortex-memory-foundry/inbox/README.md
+
+# Local temporary & OS metadata
+.DS_Store
+Thumbs.db
+*.tmp
+*.log
+release-package/

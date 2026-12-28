@@ -1,0 +1,50 @@
+{
+  "owner": "Explorer",
+  "updated_at": "2026-12-28T12:52:00Z",
+  "north_star_mission": "构建具备长期复利的个人外接数字大脑（PRISM + CORTEX + NEXUS），以第一性原理穿透跨学科复杂知识本质，并持续提升现实世界判断校准度与原创架构创造力。",
+  "attention_budget_hours_per_week": 28,
+  "domains": [
+    {
+      "id": "first-principles-mastery",
+      "name": "硬核数学空间·物理控制方程与底层规律深潜",
+      "leverage_score": 9.6,
+      "flow_energy": 9.2,
+      "current_allocation_pct": 30,
+      "target_allocation_pct": 40,
+      "linked_brain": "PRISM"
+    },
+    {
+      "id": "ai-cognitive-architecture",
+      "name": "AI Skill 编排·长效记忆与数据集工程实战",
+      "leverage_score": 9.4,
+      "flow_energy": 9.5,
+      "current_allocation_pct": 45,
+      "target_allocation_pct": 30,
+      "linked_brain": "CORTEX + NEXUS"
+    },
+    {
+      "id": "cross-domain-synthesis",
+      "name": "复杂系统·经济/哲学跨界同构与原创假说验证",
+      "leverage_score": 9.1,
+      "flow_energy": 8.8,
+      "current_allocation_pct": 15,
+      "target_allocation_pct": 20,
+      "linked_brain": "NEXUS DMN"
+    },
+    {
+      "id": "tooling-polish-overhead",
+      "name": "纯外观微调与低复利工具折腾（需严格限流！）",
+      "leverage_score": 3.2,
+      "flow_energy": 6.5,
+      "current_allocation_pct": 10,
+      "target_allocation_pct": 10,
+      "linked_brain": "GATEKEEPER_CAP"
+    }
+  ],
+  "anti_distraction_redlines": [
+    "红线 1（防建构陷阱）：工具底座迭代时间严禁连续两周超过『用工具解决真实硬核问题』时间的 30%。",
+    "红线 2（防伪创意）：任何跨界类比若写不出『如何在一周或一月内证伪它』的检验条件，立即淘汰，绝不收藏进知识库。",
+    "红线 3（防无校验盲信）：重大架构或现实决策必须先过一次四视角事前验尸，并登记带具体概率 p 的可证伪预测。",
+    "红线 4（防信息松鼠病）：宁可彻底玩透 1 颗带混音台的确定性认知原子，绝不囤积 100 篇只看不算的二手科普收藏夹。"
+  ]
+}

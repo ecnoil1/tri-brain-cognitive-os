@@ -1,0 +1,64 @@
+{
+    "owner":  "Explorer",
+    "cognitive_style":  {
+                            "core_drive":  "追求提升学习效率、直达知识本质不变量，拒绝停留在表层术语记忆或碎片化问答",
+                            "preferred_explanation_mode":  "第一性原理拆解 + 分步演进可视化 + 方程/机制逐项反事实扰动 + 跨学科同构映射",
+                            "engineering_aesthetic":  "高度系统化、精细完整、本地数据主权、零脆弱依赖、具备长期自我生长复利飞轮",
+                            "anti_patterns_to_avoid":  [
+                                                           "开篇堆砌教科书定义而不先建立直觉张力",
+                                                           "大模型手算伪造看似合理实则违背数学物理规律的假示意图",
+                                                           "将未经提纯消歧的原始聊天流水直接当作长期记忆"
+                                                       ]
+                        },
+    "active_flagship_systems":  [
+                                    {
+                                        "id":  "prism-knowledge-engine",
+                                        "role":  "外接前额叶 · 万物棱镜可视化认知引擎",
+                                        "path":  "./prism-knowledge-engine"
+                                    },
+                                    {
+                                        "id":  "cortex-memory-foundry",
+                                        "role":  "外接海马体与大脑皮层 · 双时态长效记忆与数据集锻造厂",
+                                        "path":  "./cortex-memory-foundry"
+                                    }
+                                ],
+    "anchored_mental_models":  [
+                                   {
+                                       "atom_id":  "control-poles-dynamics",
+                                       "archetype":  "A3",
+                                       "title":  "复平面极点配置、时域响应与相空间稳定性",
+                                       "rel_path":  "../prism-knowledge-engine/atoms/control-poles-dynamics.js"
+                                   },
+                                   {
+                                       "atom_id":  "math-svd-eigen",
+                                       "archetype":  "A1",
+                                       "title":  "空间线性变换、特征向量与奇异值分解 (SVD)",
+                                       "rel_path":  "../prism-knowledge-engine/atoms/math-svd-eigen.js"
+                                   },
+                                   {
+                                       "atom_id":  "opt-lagrange-equilibrium",
+                                       "archetype":  "A5",
+                                       "title":  "拉格朗日乘子与约束流形相切均衡",
+                                       "rel_path":  "../prism-knowledge-engine/atoms/opt-lagrange-equilibrium.js"
+                                   },
+                                   {
+                                       "atom_id":  "physics-advection-diffusion",
+                                       "archetype":  "A2",
+                                       "title":  "输运-扩散-源汇偏微分控制方程",
+                                       "rel_path":  "../prism-knowledge-engine/atoms/physics-advection-diffusion.js"
+                                   },
+                                   {
+                                       "atom_id":  "prob-bayes-entropy",
+                                       "archetype":  "A4",
+                                       "title":  "贝叶斯信念更新、概率面积几何与信息增益",
+                                       "rel_path":  "../prism-knowledge-engine/atoms/prob-bayes-entropy.js"
+                                   },
+                                   {
+                                       "atom_id":  "system-feedback-emergence",
+                                       "archetype":  "A6",
+                                       "title":  "正负反馈回路、时间延迟与复杂系统震荡涌现",
+                                       "rel_path":  "../prism-knowledge-engine/atoms/system-feedback-emergence.js"
+                                   }
+                               ],
+    "updated_at":  "2026-12-28T15:31:45Z"
+}

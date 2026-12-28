@@ -1,0 +1,208 @@
+/* PREFRONTAL-NEXUS Command Center Stylesheet (v1.0) - Light & Dark Adaptive */
+:root {
+  --nx-bg: #070912;
+  --nx-bar: #0c1020;
+  --nx-card: #11172a;
+  --nx-elev: #172038;
+  --nx-border: rgba(148, 163, 184, 0.17);
+  --nx-border-hi: rgba(251, 191, 36, 0.5);
+  --nx-text: #f1f5f9;
+  --nx-muted: #94a3b8;
+  --nx-dim: #64748b;
+  --nx-amber: #fbbf24;
+  --nx-cyan: #38bdf8;
+  --nx-emerald: #34d399;
+  --nx-violet: #a78bfa;
+  --nx-rose: #fb7185;
+}
+
+html.light {
+  --nx-bg: #f1f5f9;
+  --nx-bar: #ffffff;
+  --nx-card: #ffffff;
+  --nx-elev: #f8fafc;
+  --nx-border: rgba(15, 23, 42, 0.12);
+  --nx-border-hi: rgba(217, 119, 6, 0.5);
+  --nx-text: #0f172a;
+  --nx-muted: #475569;
+  --nx-dim: #64748b;
+  --nx-amber: #d97706;
+  --nx-cyan: #0284c7;
+  --nx-emerald: #059669;
+  --nx-violet: #7c3aed;
+  --nx-rose: #e11d48;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--nx-bg);
+  color: var(--nx-text);
+  font-family: system-ui, -apple-system, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+.nx-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 11px 20px;
+  background: var(--nx-bar);
+  border-bottom: 1px solid var(--nx-border);
+  position: sticky;
+  top: 0;
+  z-index: 40;
+}
+
+.nx-brand { display: flex; align-items: center; gap: 11px; }
+.nx-logo {
+  width: 32px; height: 32px; border-radius: 9px;
+  background: linear-gradient(135deg, #fbbf24, #fb7185, #a78bfa);
+  display: flex; align-items: center; justify-content: center;
+  color: #160c02; font-weight: 900; font-size: 15px;
+}
+.nx-title { font-weight: 800; font-size: 15.5px; }
+.nx-sub { font-size: 12px; color: var(--nx-muted); }
+
+.nx-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.nx-btn {
+  background: var(--nx-elev);
+  color: var(--nx-text);
+  border: 1px solid var(--nx-border);
+  border-radius: 8px;
+  padding: 6px 12px;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  transition: all 0.14s ease;
+}
+.nx-btn:hover { border-color: var(--nx-amber); }
+.nx-btn.primary { background: rgba(251, 191, 36, 0.15); border-color: var(--nx-border-hi); color: var(--nx-amber); }
+.nx-btn.prism { background: rgba(56, 189, 248, 0.12); border-color: rgba(56, 189, 248, 0.4); color: var(--nx-cyan); }
+.nx-btn.cortex { background: rgba(52, 211, 153, 0.12); border-color: rgba(52, 211, 153, 0.4); color: var(--nx-emerald); }
+
+.nx-wrap {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 16px 20px 38px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.nx-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 10px;
+}
+.nx-kpi {
+  background: var(--nx-card);
+  border: 1px solid var(--nx-border);
+  border-radius: 11px;
+  padding: 11px 15px;
+}
+.nx-kpi-lbl { font-size: 11.5px; color: var(--nx-muted); font-weight: 600; }
+.nx-kpi-val { font-size: 21px; font-weight: 800; font-family: ui-monospace, Consolas, monospace; margin: 2px 0; }
+.nx-kpi-sub { font-size: 11.5px; color: var(--nx-dim); }
+
+.nx-tabs { display: flex; gap: 7px; overflow-x: auto; padding-bottom: 2px; }
+.nx-tab {
+  background: var(--nx-card);
+  color: var(--nx-muted);
+  border: 1px solid var(--nx-border);
+  border-radius: 9px;
+  padding: 8px 15px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.nx-tab.active {
+  background: var(--nx-amber);
+  color: #160c02;
+  border-color: var(--nx-amber);
+}
+
+.nx-view { display: none; }
+.nx-view.active { display: block; }
+
+.nx-grid-2 {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(320px, 1fr);
+  gap: 14px;
+  align-items: start;
+}
+
+.nx-card {
+  background: var(--nx-card);
+  border: 1px solid var(--nx-border);
+  border-radius: 12px;
+  padding: 14px 16px;
+}
+
+.nx-item {
+  background: var(--nx-elev);
+  border: 1px solid var(--nx-border);
+  border-radius: 10px;
+  padding: 12px 14px;
+}
+
+.nx-badge {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  margin-right: 6px;
+}
+
+.nx-persona-tabs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 7px;
+  margin-bottom: 10px;
+}
+
+.nx-persona-btn {
+  padding: 8px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--nx-border);
+  background: var(--nx-elev);
+  color: var(--nx-muted);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  text-align: left;
+}
+.nx-persona-btn.active {
+  border-color: var(--nx-rose);
+  color: var(--nx-rose);
+  background: rgba(251, 113, 133, 0.12);
+}
+
+.nx-canvas-wrap {
+  width: 100%;
+  height: 360px;
+  border-radius: 9px;
+  overflow: hidden;
+}
+.nx-canvas-wrap canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.nx-stack { display: flex; flex-direction: column; gap: 10px; }
+
+@media (max-width: 960px) {
+  .nx-grid-2 { grid-template-columns: 1fr; }
+}

@@ -1,0 +1,83 @@
+{
+    "computed_at":  "2026-12-28T15:31:46Z",
+    "active_total":  6,
+    "superseded_archived":  3,
+    "tiers":  {
+                  "hot":  6,
+                  "warm":  0,
+                  "cold":  0
+              },
+    "schema_candidates":  [
+                              {
+                                  "category":  "architectural_principle",
+                                  "member_ids":  [
+                                                     "sem-0002",
+                                                     "sem-0009"
+                                                 ],
+                                  "count":  2,
+                                  "recommended":  "monitoring_cluster"
+                              }
+                          ],
+    "memories":  [
+                     {
+                         "id":  "sem-0009",
+                         "topic":  "个人对话长效记忆库架构",
+                         "category":  "architectural_principle",
+                         "importance":  5,
+                         "age_days":  0.15,
+                         "graph_degree":  14,
+                         "vitality":  2.4294,
+                         "tier":  "hot"
+                     },
+                     {
+                         "id":  "sem-0007",
+                         "topic":  "复杂系统震荡涌现的本质判据",
+                         "category":  "domain_invariant",
+                         "importance":  5,
+                         "age_days":  1.3,
+                         "graph_degree":  12,
+                         "vitality":  2.3284,
+                         "tier":  "hot"
+                     },
+                     {
+                         "id":  "sem-0002",
+                         "topic":  "知识可视化呈现形态",
+                         "category":  "architectural_principle",
+                         "importance":  5,
+                         "age_days":  1.31,
+                         "graph_degree":  12,
+                         "vitality":  2.3281,
+                         "tier":  "hot"
+                     },
+                     {
+                         "id":  "sem-0003",
+                         "topic":  "认识知识本质的四大交互定律",
+                         "category":  "pedagogical_law",
+                         "importance":  5,
+                         "age_days":  1.31,
+                         "graph_degree":  11,
+                         "vitality":  2.2937,
+                         "tier":  "hot"
+                     },
+                     {
+                         "id":  "sem-0004",
+                         "topic":  "世间万物知识的八大结构原型归约",
+                         "category":  "epistemic_ontology",
+                         "importance":  5,
+                         "age_days":  1.31,
+                         "graph_degree":  10,
+                         "vitality":  2.2564,
+                         "tier":  "hot"
+                     },
+                     {
+                         "id":  "sem-0006",
+                         "topic":  "本地前端工程模块加载方案",
+                         "category":  "engineering_decision",
+                         "importance":  4,
+                         "age_days":  1.31,
+                         "graph_degree":  9,
+                         "vitality":  1.9405,
+                         "tier":  "hot"
+                     }
+                 ]
+}

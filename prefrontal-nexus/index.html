@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PREFRONTAL-NEXUS — 第三脑：前额叶元认知·预测校准·创造碰撞中枢 (v1.0)</title>
+  <link rel="stylesheet" href="styles/nexus.css" />
+</head>
+<body>
+  <header class="nx-topbar">
+    <div class="nx-brand">
+      <div class="nx-logo">脑</div>
+      <div>
+        <div class="nx-title">PREFRONTAL-NEXUS · 第三脑前额叶元认知与创造中枢</div>
+        <div class="nx-sub">预测误差校准 (Brier/ECE) · ACC 反谄媚四视角审计 · DMN 结构同构碰撞 · 价值注意力守门人</div>
+      </div>
+    </div>
+
+    <div class="nx-actions">
+      <a class="nx-btn" href="../brain-hub.html">🏛 三脑总门户</a>
+      <a class="nx-btn prism" href="../prism-knowledge-engine/index.html">◈ 第一脑 PRISM</a>
+      <a class="nx-btn cortex" href="../cortex-memory-foundry/index.html">🧠 第二脑 CORTEX</a>
+      <button type="button" class="nx-btn" id="themeBtn">☀ 亮/暗主题</button>
+    </div>
+  </header>
+
+  <main class="nx-wrap">
+    <!-- Live KPI Strip -->
+    <section class="nx-kpi-grid">
+      <div class="nx-kpi">
+        <div class="nx-kpi-lbl">预测校准 Brier Score (越低越准)</div>
+        <div class="nx-kpi-val" id="kpiBrier" style="color:var(--nx-amber)">—</div>
+        <div class="nx-kpi-sub" id="kpiBrierSub"></div>
+      </div>
+      <div class="nx-kpi">
+        <div class="nx-kpi-lbl">平均香农惊奇误差 (Surprise)</div>
+        <div class="nx-kpi-val" id="kpiSurp" style="color:var(--nx-rose)">—</div>
+        <div class="nx-kpi-sub" id="kpiSurpSub"></div>
+      </div>
+      <div class="nx-kpi">
+        <div class="nx-kpi-lbl">ACC 元认知与事前验尸审计</div>
+        <div class="nx-kpi-val" id="kpiAudits" style="color:var(--nx-cyan)">—</div>
+        <div class="nx-kpi-sub" id="kpiAuditsSub"></div>
+      </div>
+      <div class="nx-kpi">
+        <div class="nx-kpi-lbl">DMN 高严谨跨界原创假说</div>
+        <div class="nx-kpi-val" id="kpiDmn" style="color:var(--nx-violet)">—</div>
+        <div class="nx-kpi-sub" id="kpiDmnSub"></div>
+      </div>
+    </section>
+
+    <!-- View Tabs -->
+    <nav class="nx-tabs">
+      <button type="button" class="nx-tab active" data-view="viewCalibration">🎯 预测编码与置信度校准实验室</button>
+      <button type="button" class="nx-tab" data-view="viewAudit">🛡 元认知审计与四视角心智剧场</button>
+      <button type="button" class="nx-tab" data-view="viewDmn">✨ DMN 结构同构创意碰撞器</button>
+      <button type="button" class="nx-tab" data-view="viewCompass">🧭 价值罗盘与注意力守门人</button>
+    </nav>
+
+    <!-- VIEW 1: Calibration Curve & Predictions -->
+    <section class="nx-view active" id="viewCalibration">
+      <div class="nx-grid-2">
+        <div class="nx-card">
+          <div style="font-weight:800;font-size:14px;margin-bottom:8px;">置信度校准曲线（绿虚线为完美神谕线 y = x）</div>
+          <div class="nx-canvas-wrap">
+            <canvas id="calibrationCanvas"></canvas>
+          </div>
+          <p style="font-size:12px;color:var(--nx-muted);margin:8px 0 0;">
+            右侧点击开放预测的「假设成立/打脸」按钮，可实时推演该预测揭晓后对整体 Brier Score 与校准曲线的冲击；高惊奇失误（≥ 2.0 bits）经 CLI 结算时将自动写入 CORTEX DPO 纠偏数据集！
+          </p>
+        </div>
+        <div class="nx-card">
+          <div style="font-weight:800;font-size:14px;margin-bottom:10px;">可证伪预测账本 (`ledger/predictions.jsonl`)</div>
+          <div class="nx-stack" id="predictionsList"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: ACC Metacognitive Audit & 4-Persona ToM Arena -->
+    <section class="nx-view" id="viewAudit">
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;" id="auditSelector"></div>
+      <div class="nx-grid-2">
+        <div class="nx-card nx-stack">
+          <div id="auditHeaderBox"></div>
+          <div>
+            <div style="font-weight:800;font-size:13.5px;margin-bottom:8px;">🎭 四重受控心智视角对抗剧场（强制反谄媚）</div>
+            <div class="nx-persona-tabs" id="personaTabs"></div>
+            <div class="nx-item" id="personaDetailBox"></div>
+          </div>
+          <div class="nx-item" id="premortemList"></div>
+        </div>
+
+        <div class="nx-card">
+          <div style="font-weight:800;font-size:14px;margin-bottom:8px;">ACC 六维认知偏误暴露指纹雷达</div>
+          <div class="nx-canvas-wrap">
+            <canvas id="biasRadarCanvas"></canvas>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: DMN Structure-Guided Serendipity Engine -->
+    <section class="nx-view" id="viewDmn">
+      <div class="nx-card" style="margin-bottom:14px;">
+        <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px;">
+          <div>
+            <div style="font-weight:800;font-size:14.5px;">⚡ DMN 实时远距离结构碰撞机（直接从 CORTEX + PRISM 全库抽取）</div>
+            <div style="font-size:12px;color:var(--nx-muted);">专门规避近邻思维：强制匹配词面距离 ≥ 0.70 的不同领域概念对，并用 PRISM A1–A8 数学原型架桥。</div>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="nx-btn" id="nextDmnPairBtn">🎲 抽取下一组远距离概念对</button>
+            <button type="button" class="nx-btn primary" id="copyDmnPromptBtn">📋 复制指令交由 AI 孵化可证伪假说</button>
+          </div>
+        </div>
+        <div id="dmnCandidateSlot"></div>
+      </div>
+
+      <div class="nx-card">
+        <div style="font-weight:800;font-size:14px;margin-bottom:10px;">高信号跨界原创假说库（几何平均质量门禁 ≥ 7.5）</div>
+        <div class="nx-stack" id="hypothesesList"></div>
+      </div>
+    </section>
+
+    <!-- VIEW 4: Value Compass & Attention Gatekeeper -->
+    <section class="nx-view" id="viewCompass">
+      <div class="nx-grid-2">
+        <div class="nx-card">
+          <div style="font-weight:800;font-size:14px;margin-bottom:8px;">复利杠杆 × 心流能量矩阵（圆面积 = 当前注意力占比）</div>
+          <div class="nx-canvas-wrap">
+            <canvas id="compassCanvas"></canvas>
+          </div>
+        </div>
+        <div class="nx-card nx-stack">
+          <div>
+            <div style="font-size:12px;color:var(--nx-amber);font-weight:700;">🌟 长期北极星使命</div>
+            <div id="northStarBox" style="font-size:14px;font-weight:700;margin-top:4px;"></div>
+          </div>
+          <div>
+            <div style="font-size:13px;font-weight:800;margin-bottom:8px;color:var(--nx-rose);">🚧 四条反分心与反内耗注意力红线</div>
+            <div class="nx-stack" id="redlinesList"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="data/nexus-bundle.js"></script>
+  <script src="ui/nexus-app.js"></script>
+</body>
+</html>
